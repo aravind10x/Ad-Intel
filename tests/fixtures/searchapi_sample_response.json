@@ -1,0 +1,135 @@
+{
+  "search_information": {
+    "total_results": 3,
+    "ad_library_page_info": {
+      "page_id": "147194858937",
+      "page_name": "Bowflex"
+    }
+  },
+  "ads": [
+    {
+      "ad_archive_id": "1045733057481599",
+      "page_id": "147194858937",
+      "start_date": "2025-05-20T07:00:00Z",
+      "end_date": "2025-05-22T07:00:00Z",
+      "total_active_time": 10894,
+      "is_active": false,
+      "publisher_platform": ["FACEBOOK", "INSTAGRAM"],
+      "snapshot": {
+        "page_id": "147194858937",
+        "page_name": "Bowflex",
+        "body": {
+          "text": "Transform your home into a complete gym. The Bowflex Max Trainer gives you a full-body workout in just 14 minutes. Get 30% off this weekend only!"
+        },
+        "caption": "bowflex.com",
+        "cta_text": "Shop Now",
+        "cta_type": "SHOP_NOW",
+        "display_format": "VIDEO",
+        "title": "Get Fit at Home",
+        "cards": [
+          {
+            "cta_type": "SHOP_NOW",
+            "cta_text": "Shop Now",
+            "link_url": "https://www.bowflex.com/max-trainer",
+            "video_url": "https://video-lga3-1.xx.fbcdn.net/v/t42.1790-2/video123.mp4"
+          }
+        ],
+        "images": [],
+        "videos": [
+          {
+            "video_url": "https://video-lga3-1.xx.fbcdn.net/v/t42.1790-2/video123.mp4"
+          }
+        ],
+        "page_categories": ["Fitness Equipment Store"]
+      }
+    },
+    {
+      "ad_archive_id": "2098765432109876",
+      "page_id": "147194858937",
+      "start_date": "2025-04-15T07:00:00Z",
+      "end_date": null,
+      "total_active_time": 45678,
+      "is_active": true,
+      "publisher_platform": ["FACEBOOK"],
+      "snapshot": {
+        "page_id": "147194858937",
+        "page_name": "Bowflex",
+        "body": {
+          "text": "5000+ 5-star reviews can't be wrong. See why customers love the Bowflex SelectTech dumbbells - adjustable from 5 to 52.5 lbs in seconds."
+        },
+        "caption": "bowflex.com",
+        "cta_text": "Learn More",
+        "cta_type": "LEARN_MORE",
+        "display_format": "SINGLE_IMAGE",
+        "title": "SelectTech Dumbbells",
+        "cards": [
+          {
+            "cta_type": "LEARN_MORE",
+            "cta_text": "Learn More",
+            "link_url": "https://www.bowflex.com/selecttech",
+            "original_image_url": "https://scontent-lga3-1.xx.fbcdn.net/v/image456.jpg"
+          }
+        ],
+        "images": [
+          {
+            "original_image_url": "https://scontent-lga3-1.xx.fbcdn.net/v/image456.jpg",
+            "resized_image_url": "https://scontent-lga3-2.xx.fbcdn.net/v/image456_resized.jpg"
+          }
+        ],
+        "videos": [],
+        "page_categories": ["Fitness Equipment Store"]
+      }
+    },
+    {
+      "ad_archive_id": "3456789012345678",
+      "page_id": "147194858937",
+      "start_date": "2025-05-01T07:00:00Z",
+      "end_date": null,
+      "total_active_time": 25000,
+      "is_active": true,
+      "publisher_platform": ["FACEBOOK", "INSTAGRAM", "MESSENGER"],
+      "snapshot": {
+        "page_id": "147194858937",
+        "page_name": "Bowflex",
+        "body": {
+          "text": "Before: Struggling with weight. After: Down 30 lbs in 3 months! See John's transformation with Bowflex VeloCore bike."
+        },
+        "caption": "bowflex.com",
+        "cta_text": "Shop Now",
+        "cta_type": "SHOP_NOW",
+        "display_format": "MULTI_IMAGES",
+        "title": "Real Results, Real People",
+        "cards": [
+          {
+            "cta_type": "SHOP_NOW",
+            "cta_text": "Shop Now",
+            "link_url": "https://www.bowflex.com/velocore",
+            "original_image_url": "https://scontent-lga3-1.xx.fbcdn.net/v/carousel1.jpg"
+          },
+          {
+            "cta_type": "SHOP_NOW",
+            "cta_text": "Shop Now",
+            "link_url": "https://www.bowflex.com/velocore",
+            "original_image_url": "https://scontent-lga3-1.xx.fbcdn.net/v/carousel2.jpg"
+          }
+        ],
+        "images": [
+          {
+            "original_image_url": "https://scontent-lga3-1.xx.fbcdn.net/v/carousel1.jpg",
+            "resized_image_url": "https://scontent-lga3-2.xx.fbcdn.net/v/carousel1_resized.jpg"
+          },
+          {
+            "original_image_url": "https://scontent-lga3-1.xx.fbcdn.net/v/carousel2.jpg",
+            "resized_image_url": "https://scontent-lga3-2.xx.fbcdn.net/v/carousel2_resized.jpg"
+          }
+        ],
+        "videos": [],
+        "page_categories": ["Fitness Equipment Store"]
+      }
+    }
+  ],
+  "pagination": {
+    "next_page_token": "abc123xyz"
+  }
+}
+

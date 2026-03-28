@@ -1,0 +1,21 @@
+{
+  "is_ugc_style": false,
+  "has_human_face": false,
+  "num_people_visible": 0,
+  "has_on_screen_text": false,
+  "hook_type": "social_proof",
+  "hook_text_excerpt": "5000+ 5-star reviews can't be wrong.",
+  "message_style": "testimonial",
+  "value_props": ["quality", "convenience", "design"],
+  "primary_value_prop": "quality",
+  "emotional_tone": "trust",
+  "product_category": "dumbbells",
+  "topic_tags": ["adjustable dumbbells", "home gym", "strength training"],
+  "funnel_stage_guess": "prospecting",
+  "headline_style": "statement",
+  "mentions_discount": false,
+  "mentions_social_proof": true,
+  "mentions_urgency": false,
+  "mentions_guarantee": false
+}
+

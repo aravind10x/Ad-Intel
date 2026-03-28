@@ -1,0 +1,36 @@
+{
+  "ad_id": "1899839110601478",
+  "brand_id": "bowflex",
+  "creative_format": "image",
+  "is_ugc_style": false,
+  "has_human_face": false,
+  "num_people_visible": 0,
+  "has_on_screen_text": true,
+  "hook_type": "discount_first",
+  "hook_text_excerpt": "C6 Bike | $200 OFF",
+  "message_style": "offer_led",
+  "value_props": [
+    "price",
+    "performance",
+    "design",
+    "convenience",
+    "quality"
+  ],
+  "primary_value_prop": "price",
+  "emotional_tone": "fomo",
+  "product_category": "exercise bike",
+  "topic_tags": [
+    "home workout",
+    "Black Friday",
+    "indoor cycling",
+    "fitness equipment",
+    "sale"
+  ],
+  "funnel_stage_guess": "prospecting",
+  "headline_style": "statement",
+  "mentions_discount": true,
+  "mentions_social_proof": false,
+  "mentions_urgency": true,
+  "mentions_guarantee": false,
+  "schema_version": 1
+}

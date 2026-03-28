@@ -1,0 +1,18 @@
+{
+  "testbrand": {
+    "insight_bullets": [
+      "- Your ads lean heavily on discount-first hooks with price as the primary value prop.",
+      "- Most creatives feature video format with minimal UGC-style content.",
+      "- Product focus is narrow, primarily showcasing one or two hero SKUs."
+    ],
+    "personalization_line": "Noticed your recent ads focus almost entirely on discount messaging and price hooks—there may be an opportunity to test more problem-solution or UGC-style angles to diversify."
+  },
+  "anotherbrand": {
+    "insight_bullets": [
+      "- Strong use of testimonial-style messaging with social proof elements.",
+      "- Mix of video and static content, with good presence of human faces."
+    ],
+    "personalization_line": "Your testimonial-heavy approach is working well, but I'm seeing room to test more comparison or before-after hooks that might resonate with fence-sitters."
+  }
+}
+

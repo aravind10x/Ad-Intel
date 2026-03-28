@@ -1,0 +1,35 @@
+{
+  "ad_id": "850978580842924",
+  "brand_id": "bowflex",
+  "creative_format": "video",
+  "is_ugc_style": false,
+  "has_human_face": true,
+  "num_people_visible": 1,
+  "has_on_screen_text": false,
+  "hook_type": "discount_first",
+  "hook_text_excerpt": "$400 OFF | T9 Treadmill",
+  "message_style": "offer_led",
+  "value_props": [
+    "price",
+    "performance",
+    "health_outcome",
+    "convenience"
+  ],
+  "primary_value_prop": "price",
+  "emotional_tone": "fomo",
+  "product_category": "treadmill",
+  "topic_tags": [
+    "home workout",
+    "Black Friday",
+    "fitness",
+    "cardio",
+    "at-home gym"
+  ],
+  "funnel_stage_guess": "prospecting",
+  "headline_style": "statement",
+  "mentions_discount": true,
+  "mentions_social_proof": false,
+  "mentions_urgency": true,
+  "mentions_guarantee": false,
+  "schema_version": 1
+}

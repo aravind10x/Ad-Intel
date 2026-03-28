@@ -1,0 +1,84 @@
+{
+  "northstar_fitness": {
+    "brand_id": "northstar_fitness",
+    "brand_name": "Northstar Fitness",
+    "period_start": "2026-01-01",
+    "period_end": "2026-03-01",
+    "num_ads_sampled": 18,
+    "num_active_ads": 11,
+    "pct_video": 0.67,
+    "pct_static": 0.33,
+    "pct_ugc_style": 0.39,
+    "pct_with_human_on_screen": 0.72,
+    "dominant_hook_types": [
+      {
+        "hook_type": "problem_agitate_solution",
+        "share": 0.39
+      },
+      {
+        "hook_type": "feature_first",
+        "share": 0.28
+      },
+      {
+        "hook_type": "social_proof",
+        "share": 0.22
+      }
+    ],
+    "dominant_value_props": [
+      {
+        "value_prop": "convenience",
+        "share": 0.44
+      },
+      {
+        "value_prop": "performance",
+        "share": 0.33
+      },
+      {
+        "value_prop": "design",
+        "share": 0.17
+      }
+    ],
+    "approx_catalog_coverage_pct": 0.31
+  },
+  "harbor_pine": {
+    "brand_id": "harbor_pine",
+    "brand_name": "Harbor & Pine",
+    "period_start": "2026-01-01",
+    "period_end": "2026-03-01",
+    "num_ads_sampled": 14,
+    "num_active_ads": 9,
+    "pct_video": 0.43,
+    "pct_static": 0.57,
+    "pct_ugc_style": 0.14,
+    "pct_with_human_on_screen": 0.5,
+    "dominant_hook_types": [
+      {
+        "hook_type": "feature_first",
+        "share": 0.36
+      },
+      {
+        "hook_type": "social_proof",
+        "share": 0.21
+      },
+      {
+        "hook_type": "other",
+        "share": 0.14
+      }
+    ],
+    "dominant_value_props": [
+      {
+        "value_prop": "design",
+        "share": 0.5
+      },
+      {
+        "value_prop": "quality",
+        "share": 0.29
+      },
+      {
+        "value_prop": "convenience",
+        "share": 0.14
+      }
+    ],
+    "approx_catalog_coverage_pct": 0.18
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "testbrand": {
+    "brand_id": "testbrand",
+    "brand_name": "TestBrand",
+    "period_start": "2025-08-01",
+    "period_end": "2025-10-30",
+    "num_ads_sampled": 25,
+    "num_active_ads": 15,
+    "pct_video": 0.72,
+    "pct_static": 0.28,
+    "pct_ugc_style": 0.12,
+    "pct_with_human_on_screen": 0.48,
+    "dominant_hook_types": [
+      {"hook_type": "discount_first", "share": 0.56},
+      {"hook_type": "feature_first", "share": 0.24}
+    ],
+    "dominant_value_props": [
+      {"value_prop": "price", "share": 0.60},
+      {"value_prop": "convenience", "share": 0.25}
+    ],
+    "approx_sku_count_on_site": null,
+    "approx_sku_with_any_ad": null,
+    "approx_catalog_coverage_pct": null,
+    "creative_refresh_rate_per_month": null,
+    "num_ads_older_than_60d_still_active": null
+  },
+  "anotherbrand": {
+    "brand_id": "anotherbrand",
+    "brand_name": "AnotherBrand",
+    "period_start": "2025-08-01",
+    "period_end": "2025-10-30",
+    "num_ads_sampled": 18,
+    "num_active_ads": 10,
+    "pct_video": 0.55,
+    "pct_static": 0.45,
+    "pct_ugc_style": 0.33,
+    "pct_with_human_on_screen": 0.67,
+    "dominant_hook_types": [
+      {"hook_type": "social_proof", "share": 0.45},
+      {"hook_type": "problem_agitate_solution", "share": 0.30}
+    ],
+    "dominant_value_props": [
+      {"value_prop": "trust", "share": 0.50},
+      {"value_prop": "quality", "share": 0.30}
+    ],
+    "approx_sku_count_on_site": null,
+    "approx_sku_with_any_ad": null,
+    "approx_catalog_coverage_pct": 0.35,
+    "creative_refresh_rate_per_month": null,
+    "num_ads_older_than_60d_still_active": null
+  }
+}
+

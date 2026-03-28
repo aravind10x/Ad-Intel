@@ -1,0 +1,33 @@
+{
+  "search_information": {
+    "total_results": 1,
+    "ad_library_page_info": {
+      "page_id": "24167296710",
+      "page_name": "Concept2"
+    }
+  },
+  "ads": [
+    {
+      "ad_archive_id": "9876543210123456",
+      "page_id": "24167296710",
+      "start_date": "2025-03-10T07:00:00Z",
+      "is_active": true,
+      "publisher_platform": ["FACEBOOK"],
+      "snapshot": {
+        "page_id": "24167296710",
+        "page_name": "Concept2",
+        "body": {
+          "text": "The gold standard in rowing. Train like an Olympic athlete."
+        },
+        "cta_type": "SHOP_NOW",
+        "display_format": "VIDEO",
+        "videos": [
+          {
+            "video_url": "https://video.example.com/concept2.mp4"
+          }
+        ]
+      }
+    }
+  ]
+}
+

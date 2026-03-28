@@ -1,0 +1,35 @@
+{
+  "ad_id": "691397663794273",
+  "brand_id": "bowflex",
+  "creative_format": "video",
+  "is_ugc_style": true,
+  "has_human_face": true,
+  "num_people_visible": 1,
+  "has_on_screen_text": true,
+  "hook_type": "comparison",
+  "hook_text_excerpt": "One set replaces 15.",
+  "message_style": "demo",
+  "value_props": [
+    "convenience",
+    "performance",
+    "health_outcome",
+    "design"
+  ],
+  "primary_value_prop": "convenience",
+  "emotional_tone": "aspiration",
+  "product_category": "dumbbells",
+  "topic_tags": [
+    "home workout",
+    "adjustable dumbbells",
+    "strength training",
+    "space saving",
+    "time efficient"
+  ],
+  "funnel_stage_guess": "prospecting",
+  "headline_style": "statement",
+  "mentions_discount": false,
+  "mentions_social_proof": false,
+  "mentions_urgency": false,
+  "mentions_guarantee": false,
+  "schema_version": 1
+}

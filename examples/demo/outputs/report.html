@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumiad Ad Intel Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f2f5f1;
+        --surface: #fbfcf8;
+        --surface-strong: #f6f9f3;
+        --ink: #101714;
+        --muted: #53615a;
+        --line: #d5ddd5;
+        --accent: #0f6c63;
+        --accent-soft: rgba(15, 108, 99, 0.12);
+        --warning: #9f6128;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+        color: var(--ink);
+        background:
+          linear-gradient(rgba(16, 23, 20, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 23, 20, 0.035) 1px, transparent 1px),
+          linear-gradient(180deg, #edf2ed 0%, var(--bg) 100%);
+        background-size: 24px 24px, 24px 24px, auto;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: clamp(28px, 4vw, 52px) 18px 80px;
+      }
+
+      h1, h2, h3, h4, p {
+        margin: 0;
+      }
+
+      .eyebrow,
+      .section-kicker,
+      .panel-kicker,
+      .badge {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.76rem;
+      }
+
+      .page-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 24px;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        max-width: 12ch;
+        font-size: clamp(2.5rem, 5vw, 4.8rem);
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+      }
+
+      .intro {
+        max-width: 64ch;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+
+      .run-rail {
+        display: grid;
+        gap: 12px;
+      }
+
+      .run-card,
+      .snapshot-card,
+      .brand-section,
+      .support-card,
+      .support-panel,
+      .hero-panel,
+      .evidence-card,
+      .inspect-card,
+      .table-wrap,
+      pre {
+        background: color-mix(in srgb, var(--surface) 92%, white);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 32px rgba(24, 37, 29, 0.06);
+      }
+
+      .run-card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .run-card strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.35rem;
+      }
+
+      .run-card p {
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .section-heading-row {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .section-kicker,
+      .panel-kicker {
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+
+      .section-note,
+      .section-meta,
+      .muted {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .snapshot-card {
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 28px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 14px 12px;
+        vertical-align: top;
+        border-top: 1px solid var(--line);
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 600;
+        border-top: 0;
+      }
+
+      td {
+        font-size: 0.98rem;
+        line-height: 1.5;
+      }
+
+      .brand-section {
+        border-radius: 22px;
+        padding: 22px;
+        margin-top: 20px;
+      }
+
+      .brand-topline {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .brand-topline h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .inspect-link,
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        background: var(--surface-strong);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .brand-lead-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+        gap: 16px;
+      }
+
+      .hero-panel,
+      .support-panel,
+      .support-card,
+      .inspect-card,
+      .table-wrap {
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .hero-panel {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 180px;
+        height: 180px;
+        background: radial-gradient(circle, rgba(15, 108, 99, 0.14) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .hero-angle {
+        position: relative;
+        z-index: 1;
+        max-width: 34ch;
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+        font-size: clamp(1.35rem, 2vw, 1.8rem);
+        line-height: 1.45;
+      }
+
+      .metric-list {
+        margin: 0;
+      }
+
+      .metric-list div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .metric-list div:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .metric-list dt {
+        color: var(--muted);
+      }
+
+      .metric-list dd {
+        margin: 0;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .insight-list,
+      .ranked-list {
+        margin: 18px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .insight-list li,
+      .ranked-list li {
+        margin-bottom: 10px;
+      }
+
+      .support-grid,
+      .evidence-grid,
+      .inspect-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .evidence-section {
+        margin-top: 18px;
+      }
+
+      .evidence-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .evidence-card {
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .evidence-card-top {
+        display: grid;
+        gap: 12px;
+      }
+
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .chip-list li,
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 6px 10px;
+      }
+
+      .sample-meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .evidence-card h4,
+      .inspect-card h3 {
+        margin-top: 14px;
+        font-size: 1.12rem;
+        line-height: 1.35;
+      }
+
+      .sample-copy {
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+
+      .sample-why {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .sample-why span {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .support-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .ranked-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .ranked-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .ranked-list li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .empty-state {
+        color: var(--muted);
+      }
+
+      .inspect-layout {
+        display: grid;
+        gap: 18px;
+      }
+
+      .inspect-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+
+      .table-wrap,
+      pre {
+        overflow-x: auto;
+      }
+
+      pre {
+        border-radius: 18px;
+        padding: 18px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+        font-size: 0.9rem;
+      }
+
+      .wip-note {
+        margin-top: 12px;
+        color: var(--muted);
+        max-width: 68ch;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 960px) {
+        .page-header,
+        .brand-lead-grid,
+        .inspect-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .brand-topline {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .evidence-grid,
+        .support-grid {
+          grid-template-columns: 1fr;
+        }
+
+        th:nth-child(2),
+        td:nth-child(2) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <main>
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Fixture-backed operator demo</p>
+          <h1>Creative signals you can cite in outbound.</h1>
+          <p class="intro">
+            This public demo keeps the pipeline inspectable: each brand angle is backed by representative tagged samples,
+            supporting summary metrics, and a WIP drill-down into the raw signal layer.
+          </p>
+        </div>
+
+        <div class="run-rail">
+          <section class="run-card">
+            <p class="section-kicker">Run scope</p>
+            <strong>2</strong>
+            <p>Brands in the current fixture-backed pass.</p>
+          </section>
+          <section class="run-card">
+            <p class="section-kicker">Mode</p>
+            <strong>Deterministic</strong>
+            <p>No live APIs or hidden state required to inspect the output.</p>
+          </section>
+          <section class="run-card">
+            <p class="section-kicker">Proof path</p>
+            <strong>Report + drill-down</strong>
+            <p>Use the inspect links to view the raw tagged signals behind each outreach angle.</p>
+          </section>
+        </div>
+      </header>
+
+      <section class="snapshot-card">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">Cross-Brand Snapshot</p>
+            <p class="section-note">Quick compare for operators who want the angle, the sample depth, and the leading creative pattern at a glance.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Brand</th>
+                <th>Operator angle</th>
+                <th>Ads sampled</th>
+                <th>Creator-led share</th>
+                <th>Leading hook</th>
+                <th>Inspect</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td>Northstar Fitness</td>
+              <td>Noticed Northstar leans into compact-space workout pain points and creator-style demos, which makes the performance story feel much more tangible than a typical fitness offer.</td>
+              <td>18</td>
+              <td>39%</td>
+              <td>Problem-agitate-solution</td>
+              <td><a href="inspect_northstar_fitness.html">Inspect</a></td>
+            </tr>
+            
+            <tr>
+              <td>Harbor &amp; Pine</td>
+              <td>Harbor &amp; Pine&#x27;s ads feel most differentiated when they make the layout transformation visible, not just when they describe premium materials.</td>
+              <td>14</td>
+              <td>14%</td>
+              <td>Feature-first</td>
+              <td><a href="inspect_harbor_pine.html">Inspect</a></td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      
+    <section class="brand-section" id="northstar_fitness">
+      <div class="brand-topline">
+        <div>
+          <p class="section-kicker">Brand review</p>
+          <h2>Northstar Fitness</h2>
+          <p class="section-meta">Jan 01, 2026 to Mar 01, 2026 • 18 ads sampled • 11 currently active</p>
+        </div>
+        <a class="inspect-link" href="inspect_northstar_fitness.html">Inspect Raw Signals</a>
+      </div>
+
+      <div class="brand-lead-grid">
+        <section class="hero-panel">
+          <p class="panel-kicker">Operator Angle</p>
+          <p class="hero-angle">Noticed Northstar leans into compact-space workout pain points and creator-style demos, which makes the performance story feel much more tangible than a typical fitness offer.</p>
+          <ul class="insight-list"><li>Strong bias toward problem-solution hooks and compact-space messaging.</li><li>UGC-style demos show up often enough to suggest creator-led testing is part of the mix.</li><li>Most creative points back to convenience and performance rather than discounts.</li></ul>
+        </section>
+
+        <aside class="support-panel">
+          <p class="panel-kicker">Coverage + Context</p>
+          <dl class="metric-list"><div><dt>Observed window</dt><dd>Jan 01, 2026 to Mar 01, 2026</dd></div><div><dt>Ads sampled</dt><dd>18</dd></div><div><dt>Active ads</dt><dd>11</dd></div><div><dt>Video share</dt><dd>67%</dd></div><div><dt>Creator-led share</dt><dd>39%</dd></div><div><dt>Catalog-style coverage</dt><dd>31%</dd></div><div><dt>People on screen</dt><dd>72%</dd></div></dl>
+        </aside>
+      </div>
+
+      <section class="evidence-section">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">Representative Creative Signals</p>
+            <p class="section-note">Sanitized fixture samples that explain why the outreach angle is plausible.</p>
+          </div>
+        </div>
+        <div class="evidence-grid">
+            <article class="evidence-card">
+              <div class="evidence-card-top">
+                <p class="sample-meta">Representative sample northstar_001</p>
+                <ul class="chip-list"><li>Format: Video</li><li>Execution: Creator-led</li><li>Hook: Problem-agitate-solution</li><li>Value: Convenience</li></ul>
+              </div>
+              <h4>A real workout setup that still fits apartment life</h4>
+              <p class="sample-copy">Creator-led walkthrough opens with the pain of turning a living room into a gym, then shows the treadmill folding back into a corner.</p>
+              <p class="sample-why"><span>Why it matters</span>Makes the compact-space angle visible instead of leaving it as generic fitness copy.</p>
+            </article>
+            
+            <article class="evidence-card">
+              <div class="evidence-card-top">
+                <p class="sample-meta">Representative sample northstar_002</p>
+                <ul class="chip-list"><li>Format: Static image</li><li>Execution: Brand-led</li><li>Hook: Feature-first</li><li>Value: Performance</li></ul>
+              </div>
+              <h4>Studio-style resistance without the footprint of a full rack</h4>
+              <p class="sample-copy">Static creative anchors on resistance settings and compact dimensions, framing the rower as serious equipment for smaller homes.</p>
+              <p class="sample-why"><span>Why it matters</span>Supports the performance story while keeping the small-space promise concrete.</p>
+            </article>
+            </div>
+      </section>
+
+      <div class="support-grid">
+        <section class="support-card">
+          <p class="panel-kicker">Top Hooks</p>
+          <ul class="ranked-list"><li><span>Problem-agitate-solution</span><strong>39%</strong></li><li><span>Feature-first</span><strong>28%</strong></li><li><span>Social proof</span><strong>22%</strong></li></ul>
+        </section>
+        <section class="support-card">
+          <p class="panel-kicker">Top Value Props</p>
+          <ul class="ranked-list"><li><span>Convenience</span><strong>44%</strong></li><li><span>Performance</span><strong>33%</strong></li><li><span>Design</span><strong>17%</strong></li></ul>
+        </section>
+      </div>
+    </section>
+    
+    <section class="brand-section" id="harbor_pine">
+      <div class="brand-topline">
+        <div>
+          <p class="section-kicker">Brand review</p>
+          <h2>Harbor &amp; Pine</h2>
+          <p class="section-meta">Jan 01, 2026 to Mar 01, 2026 • 14 ads sampled • 9 currently active</p>
+        </div>
+        <a class="inspect-link" href="inspect_harbor_pine.html">Inspect Raw Signals</a>
+      </div>
+
+      <div class="brand-lead-grid">
+        <section class="hero-panel">
+          <p class="panel-kicker">Operator Angle</p>
+          <p class="hero-angle">Harbor &amp; Pine&#x27;s ads feel most differentiated when they make the layout transformation visible, not just when they describe premium materials.</p>
+          <ul class="insight-list"><li>Creative centers on premium design cues and space-conscious furniture layouts.</li><li>Static creative still carries most of the load, with selective use of people and room scenes.</li><li>Messaging emphasizes aesthetic upgrade more than urgency or discount-led offers.</li></ul>
+        </section>
+
+        <aside class="support-panel">
+          <p class="panel-kicker">Coverage + Context</p>
+          <dl class="metric-list"><div><dt>Observed window</dt><dd>Jan 01, 2026 to Mar 01, 2026</dd></div><div><dt>Ads sampled</dt><dd>14</dd></div><div><dt>Active ads</dt><dd>9</dd></div><div><dt>Video share</dt><dd>43%</dd></div><div><dt>Creator-led share</dt><dd>14%</dd></div><div><dt>Catalog-style coverage</dt><dd>18%</dd></div><div><dt>People on screen</dt><dd>50%</dd></div></dl>
+        </aside>
+      </div>
+
+      <section class="evidence-section">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">Representative Creative Signals</p>
+            <p class="section-note">Sanitized fixture samples that explain why the outreach angle is plausible.</p>
+          </div>
+        </div>
+        <div class="evidence-grid">
+            <article class="evidence-card">
+              <div class="evidence-card-top">
+                <p class="sample-meta">Representative sample harbor_001</p>
+                <ul class="chip-list"><li>Format: Static image</li><li>Execution: Brand-led</li><li>Hook: Feature-first</li><li>Value: Design</li></ul>
+              </div>
+              <h4>The modular sofa shot that sells the room, not just the fabric</h4>
+              <p class="sample-copy">Wide living-room scene shows the sofa reconfigured for a narrow apartment layout, with styling doing as much work as the copy.</p>
+              <p class="sample-why"><span>Why it matters</span>Explains why layout transformation is a stronger outreach angle than premium-material language alone.</p>
+            </article>
+            
+            <article class="evidence-card">
+              <div class="evidence-card-top">
+                <p class="sample-meta">Representative sample harbor_002</p>
+                <ul class="chip-list"><li>Format: Video</li><li>Execution: Brand-led</li><li>Hook: Social proof</li><li>Value: Quality</li></ul>
+              </div>
+              <h4>Room-tour proof that premium quality still has to earn the space</h4>
+              <p class="sample-copy">Video pairs a furnished apartment tour with customer-review overlays to validate the premium build while keeping the urban-space context visible.</p>
+              <p class="sample-why"><span>Why it matters</span>Shows how Harbor &amp; Pine blends design aspiration with proof-oriented reassurance.</p>
+            </article>
+            </div>
+      </section>
+
+      <div class="support-grid">
+        <section class="support-card">
+          <p class="panel-kicker">Top Hooks</p>
+          <ul class="ranked-list"><li><span>Feature-first</span><strong>36%</strong></li><li><span>Social proof</span><strong>21%</strong></li></ul>
+        </section>
+        <section class="support-card">
+          <p class="panel-kicker">Top Value Props</p>
+          <ul class="ranked-list"><li><span>Design</span><strong>50%</strong></li><li><span>Quality</span><strong>29%</strong></li><li><span>Convenience</span><strong>14%</strong></li></ul>
+        </section>
+      </div>
+    </section>
+    
+    </main>
+    
+  </body>
+</html>

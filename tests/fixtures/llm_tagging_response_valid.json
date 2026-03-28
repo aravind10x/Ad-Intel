@@ -1,0 +1,21 @@
+{
+  "is_ugc_style": false,
+  "has_human_face": false,
+  "num_people_visible": 0,
+  "has_on_screen_text": false,
+  "hook_type": "discount_first",
+  "hook_text_excerpt": "Get 30% off this weekend only!",
+  "message_style": "offer_led",
+  "value_props": ["price", "convenience", "health_outcome"],
+  "primary_value_prop": "price",
+  "emotional_tone": "excitement",
+  "product_category": "fitness equipment",
+  "topic_tags": ["home workout", "full-body workout", "time-efficient"],
+  "funnel_stage_guess": "prospecting",
+  "headline_style": "statement",
+  "mentions_discount": true,
+  "mentions_social_proof": false,
+  "mentions_urgency": true,
+  "mentions_guarantee": false
+}
+

@@ -1,0 +1,58 @@
+{
+  "northstar_fitness": [
+    {
+      "ad_id": "northstar_001",
+      "creative_format": "video",
+      "is_ugc_style": true,
+      "hook_type": "problem_agitate_solution",
+      "primary_value_prop": "convenience",
+      "emotional_tone": "relief",
+      "product_category": "folding treadmill",
+      "headline": "A real workout setup that still fits apartment life",
+      "body_text_excerpt": "Creator-led walkthrough opens with the pain of turning a living room into a gym, then shows the treadmill folding back into a corner.",
+      "why_it_matters": "Makes the compact-space angle visible instead of leaving it as generic fitness copy.",
+      "source_note": "Representative sample northstar_001"
+    },
+    {
+      "ad_id": "northstar_002",
+      "creative_format": "image",
+      "is_ugc_style": false,
+      "hook_type": "feature_first",
+      "primary_value_prop": "performance",
+      "emotional_tone": "trust",
+      "product_category": "smart rower",
+      "headline": "Studio-style resistance without the footprint of a full rack",
+      "body_text_excerpt": "Static creative anchors on resistance settings and compact dimensions, framing the rower as serious equipment for smaller homes.",
+      "why_it_matters": "Supports the performance story while keeping the small-space promise concrete.",
+      "source_note": "Representative sample northstar_002"
+    }
+  ],
+  "harbor_pine": [
+    {
+      "ad_id": "harbor_001",
+      "creative_format": "image",
+      "is_ugc_style": false,
+      "hook_type": "feature_first",
+      "primary_value_prop": "design",
+      "emotional_tone": "aspiration",
+      "product_category": "modular sofa",
+      "headline": "The modular sofa shot that sells the room, not just the fabric",
+      "body_text_excerpt": "Wide living-room scene shows the sofa reconfigured for a narrow apartment layout, with styling doing as much work as the copy.",
+      "why_it_matters": "Explains why layout transformation is a stronger outreach angle than premium-material language alone.",
+      "source_note": "Representative sample harbor_001"
+    },
+    {
+      "ad_id": "harbor_002",
+      "creative_format": "video",
+      "is_ugc_style": false,
+      "hook_type": "social_proof",
+      "primary_value_prop": "quality",
+      "emotional_tone": "trust",
+      "product_category": "dining set",
+      "headline": "Room-tour proof that premium quality still has to earn the space",
+      "body_text_excerpt": "Video pairs a furnished apartment tour with customer-review overlays to validate the premium build while keeping the urban-space context visible.",
+      "why_it_matters": "Shows how Harbor & Pine blends design aspiration with proof-oriented reassurance.",
+      "source_note": "Representative sample harbor_002"
+    }
+  ]
+}

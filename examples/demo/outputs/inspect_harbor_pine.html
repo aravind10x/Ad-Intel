@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor &amp; Pine Inspect View</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f2f5f1;
+        --surface: #fbfcf8;
+        --surface-strong: #f6f9f3;
+        --ink: #101714;
+        --muted: #53615a;
+        --line: #d5ddd5;
+        --accent: #0f6c63;
+        --accent-soft: rgba(15, 108, 99, 0.12);
+        --warning: #9f6128;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+        color: var(--ink);
+        background:
+          linear-gradient(rgba(16, 23, 20, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 23, 20, 0.035) 1px, transparent 1px),
+          linear-gradient(180deg, #edf2ed 0%, var(--bg) 100%);
+        background-size: 24px 24px, 24px 24px, auto;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: clamp(28px, 4vw, 52px) 18px 80px;
+      }
+
+      h1, h2, h3, h4, p {
+        margin: 0;
+      }
+
+      .eyebrow,
+      .section-kicker,
+      .panel-kicker,
+      .badge {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.76rem;
+      }
+
+      .page-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 24px;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        max-width: 12ch;
+        font-size: clamp(2.5rem, 5vw, 4.8rem);
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+      }
+
+      .intro {
+        max-width: 64ch;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+
+      .run-rail {
+        display: grid;
+        gap: 12px;
+      }
+
+      .run-card,
+      .snapshot-card,
+      .brand-section,
+      .support-card,
+      .support-panel,
+      .hero-panel,
+      .evidence-card,
+      .inspect-card,
+      .table-wrap,
+      pre {
+        background: color-mix(in srgb, var(--surface) 92%, white);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 32px rgba(24, 37, 29, 0.06);
+      }
+
+      .run-card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .run-card strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.35rem;
+      }
+
+      .run-card p {
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .section-heading-row {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .section-kicker,
+      .panel-kicker {
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+
+      .section-note,
+      .section-meta,
+      .muted {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .snapshot-card {
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 28px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 14px 12px;
+        vertical-align: top;
+        border-top: 1px solid var(--line);
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 600;
+        border-top: 0;
+      }
+
+      td {
+        font-size: 0.98rem;
+        line-height: 1.5;
+      }
+
+      .brand-section {
+        border-radius: 22px;
+        padding: 22px;
+        margin-top: 20px;
+      }
+
+      .brand-topline {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .brand-topline h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .inspect-link,
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        background: var(--surface-strong);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .brand-lead-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+        gap: 16px;
+      }
+
+      .hero-panel,
+      .support-panel,
+      .support-card,
+      .inspect-card,
+      .table-wrap {
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .hero-panel {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 180px;
+        height: 180px;
+        background: radial-gradient(circle, rgba(15, 108, 99, 0.14) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .hero-angle {
+        position: relative;
+        z-index: 1;
+        max-width: 34ch;
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+        font-size: clamp(1.35rem, 2vw, 1.8rem);
+        line-height: 1.45;
+      }
+
+      .metric-list {
+        margin: 0;
+      }
+
+      .metric-list div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .metric-list div:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .metric-list dt {
+        color: var(--muted);
+      }
+
+      .metric-list dd {
+        margin: 0;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .insight-list,
+      .ranked-list {
+        margin: 18px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .insight-list li,
+      .ranked-list li {
+        margin-bottom: 10px;
+      }
+
+      .support-grid,
+      .evidence-grid,
+      .inspect-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .evidence-section {
+        margin-top: 18px;
+      }
+
+      .evidence-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .evidence-card {
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .evidence-card-top {
+        display: grid;
+        gap: 12px;
+      }
+
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .chip-list li,
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 6px 10px;
+      }
+
+      .sample-meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .evidence-card h4,
+      .inspect-card h3 {
+        margin-top: 14px;
+        font-size: 1.12rem;
+        line-height: 1.35;
+      }
+
+      .sample-copy {
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+
+      .sample-why {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .sample-why span {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .support-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .ranked-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .ranked-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .ranked-list li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .empty-state {
+        color: var(--muted);
+      }
+
+      .inspect-layout {
+        display: grid;
+        gap: 18px;
+      }
+
+      .inspect-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+
+      .table-wrap,
+      pre {
+        overflow-x: auto;
+      }
+
+      pre {
+        border-radius: 18px;
+        padding: 18px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+        font-size: 0.9rem;
+      }
+
+      .wip-note {
+        margin-top: 12px;
+        color: var(--muted);
+        max-width: 68ch;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 960px) {
+        .page-header,
+        .brand-lead-grid,
+        .inspect-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .brand-topline {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .evidence-grid,
+        .support-grid {
+          grid-template-columns: 1fr;
+        }
+
+        th:nth-child(2),
+        td:nth-child(2) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <main>
+      <header class="page-header">
+        <div>
+          <a class="back-link" href="report.html">Back to report</a>
+          <p class="eyebrow" style="margin-top: 16px;">Inspect Raw Signals</p>
+          <h1>Harbor &amp; Pine</h1>
+          <p class="intro">
+            WIP drill-down for operators who want to sanity-check the summary against the raw tagged signal layer.
+            The next iteration can add creative thumbnails, raw copy, and confidence traces.
+          </p>
+        </div>
+
+        <div class="run-rail">
+          <section class="run-card">
+            <p class="section-kicker">Operator angle</p>
+            <strong>Harbor &amp; Pine&#x27;s ads feel most differentiated when they make the layout transformation visible, not just when they describe premium materials.</strong>
+          </section>
+          <section class="run-card">
+            <p class="section-kicker">WIP drill-down</p>
+            <strong>Raw metrics + tagged samples</strong>
+            <p>This page is intentionally transparent about what the current public demo can already expose.</p>
+          </section>
+        </div>
+      </header>
+
+      <div class="inspect-layout">
+        <div class="inspect-grid">
+          <section class="inspect-card">
+            <p class="panel-kicker">Summary metrics</p>
+            <dl class="metric-list"><div><dt>Observed window</dt><dd>Jan 01, 2026 to Mar 01, 2026</dd></div><div><dt>Ads sampled</dt><dd>14</dd></div><div><dt>Active ads</dt><dd>9</dd></div><div><dt>Video share</dt><dd>43%</dd></div><div><dt>Creator-led share</dt><dd>14%</dd></div><div><dt>Catalog-style coverage</dt><dd>18%</dd></div><div><dt>People on screen</dt><dd>50%</dd></div></dl>
+          </section>
+
+          <section class="inspect-card">
+            <p class="panel-kicker">Dominant signals</p>
+            <div class="support-grid" style="grid-template-columns: 1fr;">
+              <div>
+                <h3>Top Hooks</h3>
+                <ul class="ranked-list"><li><span>Feature-first</span><strong>36%</strong></li><li><span>Social proof</span><strong>21%</strong></li></ul>
+              </div>
+              <div>
+                <h3>Top Value Props</h3>
+                <ul class="ranked-list"><li><span>Design</span><strong>50%</strong></li><li><span>Quality</span><strong>29%</strong></li><li><span>Convenience</span><strong>14%</strong></li></ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="inspect-card">
+          <p class="panel-kicker">Tagged ad sample</p>
+          <p class="wip-note">
+            These sanitized rows show the signal layer currently feeding the summary. The visual and copy-level drill-down is the next obvious extension.
+          </p>
+          <div class="table-wrap" style="margin-top: 16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ad ID</th>
+                  <th>Format</th>
+                  <th>Creator-led</th>
+                  <th>Hook</th>
+                  <th>Value prop</th>
+                  <th>Tone</th>
+                  <th>Representative sample</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+            <tr>
+              <td>harbor_001</td>
+              <td>Static image</td>
+              <td>No</td>
+              <td>Feature-first</td>
+              <td>Design</td>
+              <td>Aspiration</td>
+              <td>The modular sofa shot that sells the room, not just the fabric</td>
+            </tr>
+            
+            <tr>
+              <td>harbor_002</td>
+              <td>Video</td>
+              <td>No</td>
+              <td>Social proof</td>
+              <td>Quality</td>
+              <td>Trust</td>
+              <td>Room-tour proof that premium quality still has to earn the space</td>
+            </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <p class="section-kicker">Raw payload preview</p>
+          <pre>{
+  &quot;summary&quot;: {
+    &quot;brand_id&quot;: &quot;harbor_pine&quot;,
+    &quot;brand_name&quot;: &quot;Harbor &amp; Pine&quot;,
+    &quot;period_start&quot;: &quot;2026-01-01&quot;,
+    &quot;period_end&quot;: &quot;2026-03-01&quot;,
+    &quot;num_ads_sampled&quot;: 14,
+    &quot;num_active_ads&quot;: 9,
+    &quot;pct_video&quot;: 0.43,
+    &quot;pct_static&quot;: 0.57,
+    &quot;pct_ugc_style&quot;: 0.14,
+    &quot;pct_with_human_on_screen&quot;: 0.5,
+    &quot;dominant_hook_types&quot;: [
+      {
+        &quot;hook_type&quot;: &quot;feature_first&quot;,
+        &quot;share&quot;: 0.36
+      },
+      {
+        &quot;hook_type&quot;: &quot;social_proof&quot;,
+        &quot;share&quot;: 0.21
+      },
+      {
+        &quot;hook_type&quot;: &quot;other&quot;,
+        &quot;share&quot;: 0.14
+      }
+    ],
+    &quot;dominant_value_props&quot;: [
+      {
+        &quot;value_prop&quot;: &quot;design&quot;,
+        &quot;share&quot;: 0.5
+      },
+      {
+        &quot;value_prop&quot;: &quot;quality&quot;,
+        &quot;share&quot;: 0.29
+      },
+      {
+        &quot;value_prop&quot;: &quot;convenience&quot;,
+        &quot;share&quot;: 0.14
+      }
+    ],
+    &quot;approx_catalog_coverage_pct&quot;: 0.18
+  },
+  &quot;insight&quot;: {
+    &quot;insight_bullets&quot;: [
+      &quot;- Creative centers on premium design cues and space-conscious furniture layouts.&quot;,
+      &quot;- Static creative still carries most of the load, with selective use of people and room scenes.&quot;,
+      &quot;- Messaging emphasizes aesthetic upgrade more than urgency or discount-led offers.&quot;
+    ],
+    &quot;personalization_line&quot;: &quot;Harbor &amp; Pine&#x27;s ads feel most differentiated when they make the layout transformation visible, not just when they describe premium materials.&quot;
+  },
+  &quot;csv_row&quot;: {
+    &quot;Brand&quot;: &quot;Harbor &amp; Pine&quot;,
+    &quot;Brand_ID&quot;: &quot;harbor_pine&quot;,
+    &quot;Description&quot;: &quot;Premium modular furniture for urban apartments&quot;,
+    &quot;Meta_Page_ID&quot;: &quot;100000000002&quot;,
+    &quot;insight_bullets&quot;: &quot;- Creative centers on premium design cues and space-conscious furniture layouts.\n- Static creative still carries most of the load, with selective use of people and room scenes.\n- Messaging emphasizes aesthetic upgrade more than urgency or discount-led offers.&quot;,
+    &quot;personalization_line&quot;: &quot;Harbor &amp; Pine&#x27;s ads feel most differentiated when they make the layout transformation visible, not just when they describe premium materials.&quot;,
+    &quot;ad_sample_count&quot;: &quot;14&quot;,
+    &quot;pct_ugc_style&quot;: &quot;0.14&quot;,
+    &quot;approx_catalog_coverage_pct&quot;: &quot;0.18&quot;
+  },
+  &quot;tagged_ads&quot;: [
+    {
+      &quot;ad_id&quot;: &quot;harbor_001&quot;,
+      &quot;creative_format&quot;: &quot;image&quot;,
+      &quot;is_ugc_style&quot;: false,
+      &quot;hook_type&quot;: &quot;feature_first&quot;,
+      &quot;primary_value_prop&quot;: &quot;design&quot;,
+      &quot;emotional_tone&quot;: &quot;aspiration&quot;,
+      &quot;product_category&quot;: &quot;modular sofa&quot;,
+      &quot;headline&quot;: &quot;The modular sofa shot that sells the room, not just the fabric&quot;,
+      &quot;body_text_excerpt&quot;: &quot;Wide living-room scene shows the sofa reconfigured for a narrow apartment layout, with styling doing as much work as the copy.&quot;,
+      &quot;why_it_matters&quot;: &quot;Explains why layout transformation is a stronger outreach angle than premium-material language alone.&quot;,
+      &quot;source_note&quot;: &quot;Representative sample harbor_001&quot;
+    },
+    {
+      &quot;ad_id&quot;: &quot;harbor_002&quot;,
+      &quot;creative_format&quot;: &quot;video&quot;,
+      &quot;is_ugc_style&quot;: false,
+      &quot;hook_type&quot;: &quot;social_proof&quot;,
+      &quot;primary_value_prop&quot;: &quot;quality&quot;,
+      &quot;emotional_tone&quot;: &quot;trust&quot;,
+      &quot;product_category&quot;: &quot;dining set&quot;,
+      &quot;headline&quot;: &quot;Room-tour proof that premium quality still has to earn the space&quot;,
+      &quot;body_text_excerpt&quot;: &quot;Video pairs a furnished apartment tour with customer-review overlays to validate the premium build while keeping the urban-space context visible.&quot;,
+      &quot;why_it_matters&quot;: &quot;Shows how Harbor &amp; Pine blends design aspiration with proof-oriented reassurance.&quot;,
+      &quot;source_note&quot;: &quot;Representative sample harbor_002&quot;
+    }
+  ]
+}</pre>
+        </section>
+      </div>
+    </main>
+    
+  </body>
+</html>
